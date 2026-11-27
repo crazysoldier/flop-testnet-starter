@@ -1,0 +1,9 @@
+secrets/
+.venv/
+tools/
+state/
+*.log
+wallet.json
+wallet.pass
+*.seed
+.DS_Store
