@@ -5,7 +5,7 @@ Set up your own FLOP testnet agent in a few minutes: a local folder, the officia
 Two ways:
 
 1. **Run the script** (`flop-starter.sh` on macOS/Linux, `flop-starter.ps1` on Windows).
-2. **Give [`PROMPT.md`](PROMPT.md) to your own AI coding agent** (see [Way 2](#way-2-let-your-ai-agent-do-it)) (Claude Code, Codex, etc.) and let it do the steps with you, asking before anything irreversible.
+2. **Give [`PROMPT.md`](PROMPT.md) to your own AI coding agent** (Claude Code, Codex, etc., see [Way 2](#way-2-let-your-ai-agent-do-it)) and let it do the steps with you, asking before anything irreversible.
 
 ## Honest expectations
 
