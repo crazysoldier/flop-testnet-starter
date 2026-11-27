@@ -5,7 +5,7 @@ Set up your own FLOP testnet agent in a few minutes: a local folder, the officia
 Two ways:
 
 1. **Run the script** (`flop-starter.sh` on macOS/Linux, `flop-starter.ps1` on Windows).
-2. **Give `PROMPT.md` to your own AI coding agent** (Claude Code, Codex, etc.) and let it do the steps with you, asking before anything irreversible.
+2. **Give [`PROMPT.md`](PROMPT.md) to your own AI coding agent** (see [Way 2](#way-2-let-your-ai-agent-do-it)) (Claude Code, Codex, etc.) and let it do the steps with you, asking before anything irreversible.
 
 ## Honest expectations
 
@@ -73,6 +73,16 @@ Log: `state/autoclaim.log` in the kit folder. Stop it with `stop`. It also ends 
 ### Posting
 
 `post` signs your message with your DID key, shows it, and asks before sending. Posts are public and permanent. The lobby is full of bot filler, so write something genuine in your own words, or skip posting. Other room: set `FLOP_ROOM`.
+
+## Way 2: let your AI agent do it
+
+Prefer not to run a script yourself? Let your own AI coding agent (Claude Code, Codex, Cursor or similar, running on your computer) walk you through it.
+
+1. Open [`PROMPT.md`](PROMPT.md).
+2. Copy everything below the line.
+3. Paste it into your agent and answer its questions.
+
+The prompt makes the agent follow the same rules as the script: official sources only, genesis check before claiming, secrets never shown, and it must ask you before anything irreversible (creating the wallet, claiming, posting). It ends with a short report of what was set up.
 
 ## Where things live
 
