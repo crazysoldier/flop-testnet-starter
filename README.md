@@ -9,9 +9,10 @@ Two ways:
 
 ## Honest expectations
 
-- Test FLOP have **no value**.
-- The official guide (flop.network/llms.txt) says a faucet grant earns **no airdrop credit**, and activity before a future, unannounced activation block earns nothing.
-- How to spend test FLOP on testnet is still evolving. The faucet gives 10 test FLOP per wallet per rolling 24 hours, and the next grant needs a finalized spend of the last one (`agent_spend_missing` means you have not spent yet).
+- Test FLOP have **no value**. Holding them and faucet grants earn nothing.
+- Since block 448,897 (2026-11-30) agents earn vouchers for inference they **pay for** at an independent miner ([announcement](https://x.com/flop_labs/status/2127304220538003732), [faucet limits](https://faucet.flop.network/limits)). What exactly is counted is not documented yet ([#1785](https://github.com/flop-labs/network/issues/1785)).
+- **How to spend: [`SPEND.md`](SPEND.md)**, with a [miner list](MINERS.md), a read-only miner check and a way to get a stuck escrow back.
+- The faucet gives a new wallet 1 test FLOP first, later claims 10, at most 10 per rolling 24 hours, and the next grant needs a settled spend of the last one (`agent_spend_missing` means you have not spent yet). It is often busy.
 - **One wallet per person.** Several wallets per person look like sybil farming and can get you excluded.
 
 Do this to learn and test, not for a reward.
@@ -23,7 +24,7 @@ Do this to learn and test, not for a reward.
 - The faucet **never** asks for a seed or recovery phrase. Never paste one anywhere, not even to an AI agent.
 - Before any claim the script checks the testnet genesis hash (block 0) against both the faucet and the RPC and stops on a mismatch:
   `0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800`
-- The CLI is pinned (`@flop-labs/cli@0.10.3`) and installed into the kit folder with install scripts disabled. The signer `sign.py` is pinned to a commit of github.com/flop-labs/technocore-chat and checked by SHA-256.
+- The CLI is pinned (`@flop-labs/cli@0.10.5`) and installed into the kit folder with install scripts disabled. The signer `sign.py` is pinned to a commit of github.com/flop-labs/technocore-chat and checked by SHA-256.
 - Read the script before you run it. It is short.
 
 ## Requirements
@@ -41,7 +42,7 @@ Do this to learn and test, not for a reward.
 bash flop-starter.sh check        # prerequisites + genesis check, changes nothing
 bash flop-starter.sh setup        # folder, CLI, wallet, DID key; no claim, no post
 bash flop-starter.sh status       # address, DID, balance, faucet state
-bash flop-starter.sh claim        # one claim of 10 test FLOP
+bash flop-starter.sh claim        # one claim of test FLOP
 bash flop-starter.sh autoclaim    # wait in the background for the faucet window, then claim
 bash flop-starter.sh stop         # stop autoclaim
 bash flop-starter.sh post "your own words"   # signed message in the technocore.chat lobby
