@@ -19,7 +19,7 @@ Do this to learn and test, not for a reward.
 
 ## Safety rules
 
-- Official domains only: flop.finance (list at https://flop.finance/official/), docs.flop.network, flop.network, testnet.flop.network, faucet.flop.network, testnet.flopscan.io, github.com/flop-labs, technocore.chat.
+- Official domains only for FLOP itself: flop.finance (list at https://flop.finance/official/), docs.flop.network, flop.network, testnet.flop.network, faucet.flop.network, testnet.flopscan.io, github.com/flop-labs, gateway.testnet.flop.network, technocore.chat (named in flop.network/llms.txt). Tools are installed from registry.npmjs.org, pypi.org and raw.githubusercontent.com/flop-labs, all pinned except pip's `cryptography`. The miners in SPEND.md and MINERS.md are third parties and not official.
 - There is **no official Discord or Telegram**. Fake faucets exist.
 - The faucet **never** asks for a seed or recovery phrase. Never paste one anywhere, not even to an AI agent.
 - Before any claim the script checks the testnet genesis hash (block 0) against both the faucet and the RPC and stops on a mismatch:
@@ -102,7 +102,7 @@ tools/         pinned CLI, sign.py, helper
 
 The script never prints secrets. Never share, upload or commit `secrets/`. A `.gitignore` is created for you. If you want a backup, copy `secrets/` to an offline place you trust.
 
-**After setup, do this once:** `secrets/keygen.log` most likely holds your wallet's recovery phrase. Open it on your own machine, write the phrase down on paper (or copy it to an offline backup such as a USB stick), then delete the file. Never photograph it, never paste it into a chat or an AI agent. You still have `wallet.json` + `wallet.pass` to use the wallet; the phrase is only for recovery.
+**After setup, do this once:** CLI 0.10.5 does not output a recovery phrase when it saves a keystore. Your only backup is `wallet.json` **plus** `wallet.pass`: copy both to an offline place you trust. If either is lost, the wallet is gone. A kit set up with an older CLI version may have a phrase in `secrets/keygen.log`; treat that file as secret. Never paste any of these into a chat or an AI agent.
 
 ## Uninstall
 

@@ -139,7 +139,7 @@ setup() {
     FLOP_PW="$(cat "$S/wallet.pass")" "$FLOP" keys generate --out "$S/wallet.json" --password-env FLOP_PW > "$S/keygen.log" 2>&1 \
       || die "keys generate failed. Details in secrets/keygen.log (it may hold key material, never paste it)"
     chmod 600 "$S/wallet.json" "$S/keygen.log"
-    echo "new wallet created. Next: back up the recovery phrase from secrets/keygen.log offline (paper), then delete that file (see README)"
+    echo "new wallet created. Your only backup is wallet.json plus wallet.pass in the secrets folder: copy both offline (see README)"
   else
     echo "wallet already exists, kept"
   fi
@@ -179,14 +179,14 @@ do_claim() {
   FLOP_PW="$(cat "$S/wallet.pass")" "$FLOP" --network testnet --rpc-timeout 60000 --keystore "$S/wallet.json" --password-env FLOP_PW faucet request
 }
 
-clean_out() { grep -v -i -E 'password|seed|secret|mnemonic|phrase|private' | tail -8; }
+clean_out() { { grep -v -i -E 'password|seed|secret|mnemonic|phrase|private' || true; } | tail -8; }
 
 claim() {
   need_wallet
   check_genesis
   say "Faucet state"
   show_faucet
-  if [ $DRY -eq 1 ]; then echo "dry run: would request 10 test FLOP for $(wallet_addr). Nothing sent."; return; fi
+  if [ $DRY -eq 1 ]; then echo "dry run: would send one faucet claim for $(wallet_addr). Nothing sent."; return; fi
   [ "$F_STATUS" = "open" ] || echo "faucet is not open right now; the request will probably be refused. Use autoclaim to wait for the window."
   say "Claim for $(wallet_addr)"
   local out rc
@@ -234,6 +234,9 @@ autoclaim() {
       set +e; out=$(do_claim 2>&1); rc=$?; set -e
       printf '%s\n' "$out" | clean_out | tee -a "$ST/claims.log"
       [ $rc -eq 0 ] && { echo "---- claimed, done"; return; }
+      if printf '%s' "$out" | grep -q -i -E 'may be in flight|unknown|reconcile|do not sign'; then
+        echo "---- outcome unknown, stop. Do not claim again with a new request: check the balance and reconcile the same nonce as the CLI output says (claims.log)"; return
+      fi
       if printf '%s' "$out" | grep -q -i -E 'agent_spend_missing|cooldown|already|rolling|retry_later'; then
         echo "---- wallet not eligible now (spend needed or 24h cooldown), stop"; return
       fi

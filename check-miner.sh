@@ -4,11 +4,12 @@
 set -euo pipefail
 M=${1:-}; MODEL=${2:-}; G=0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800
 [[ "$M" =~ ^5[1-9A-HJ-NP-Za-km-z]{47}$ && "$MODEL" =~ ^[a-z0-9._/-]{1,60}$ ]] || { sed -n 2,3p "$0"; exit 2; }
-FLOP=${FLOP_CLI:-${FLOP_HOME:-$HOME/flop-agent}/tools/cli/node_modules/.bin/flop}; [ -x "$FLOP" ] || FLOP=flop
+FLOP=${FLOP_CLI:-${FLOP_HOME:-$HOME/flop-agent}/tools/cli/node_modules/.bin/flop}; [ -x "$FLOP" ] || { echo "no FLOP CLI at $FLOP (run the starter kit, or set FLOP_CLI)"; exit 1; }
+command -v python3 >/dev/null || { echo "needs python3"; exit 1; }
 bad=0
 g=$(curl -fsS --max-time 15 https://faucet.flop.network/chain | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d["network"],d["genesisHash"])')
-[ "$g" = "testnet $G" ] && echo "ok   genesis (faucet)" || { echo "STOP genesis mismatch: $g"; exit 1; }
-v=$("$FLOP" --version); [ "$v" = 0.10.5 ] && echo "ok   CLI $v" || { echo "note CLI is $v, this guide was made with 0.10.5"; }
+[ "$g" = "testnet $G" ] && echo "ok   genesis (at the faucet)" || { echo "STOP genesis mismatch: $g"; exit 1; }
+v=$("$FLOP" --version); [ "$v" = 0.10.5 ] && echo "ok   CLI $v" || { echo "BAD  CLI is $v, this guide needs 0.10.5"; bad=1; }
 i=$("$FLOP" --network testnet --rpc-timeout 60000 info "$M" --json 2>/dev/null || true)
 grep -q '"active": *true' <<<"$i" && echo "ok   active on chain" || { echo "BAD  not active on chain (or the RPC did not answer)"; bad=1; }
 n=0; for k in 1 2 3; do

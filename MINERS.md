@@ -2,7 +2,7 @@
 
 Snapshot of **2026-11-30 18:00 UTC**, block 473,984. Health changes within the hour: run `check-miner.sh` before every session.
 
-**Not a recommendation and not an endorsement.** Addresses, endpoints and models were posted by their operators in [flop-labs/network #1884](https://github.com/flop-labs/network/issues/1884). We have tried only a few of them. Many share one domain, so they are not independent of each other. If you run one of these and want it removed or corrected, open an issue.
+**Not a recommendation and not an endorsement.** Addresses, endpoints and models were posted by their operators in [flop-labs/network #1884](https://github.com/flop-labs/network/issues/1884). Many share one domain, so they are not independent of each other. If you run one of these and want it removed or corrected, open an issue.
 
 - **Settled / closed:** closed channels of the last 10,000 blocks. "Settled" counts only payers whose Agent vouchers equal the sum of all their closed escrows, so it is a lower bound. It does not show whether payers are independent of the operator.
 - **No voucher:** closed channels of payers with no vouchers at all (often refunded or failed).

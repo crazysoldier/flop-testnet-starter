@@ -222,7 +222,7 @@ function Do-Setup {
     $r = Flop @("keys", "generate", "--out", $wj, "--password-env", "FLOP_PW") @{ FLOP_PW = (Read-Secret $wp) }
     Write-Secret (Join-Path $S "keygen.log") ($r.Out + "`n" + $r.Err)
     if ($r.Code -ne 0) { Die "keys generate failed. Details in secrets\keygen.log (it may hold key material, never paste it)" }
-    W "new wallet created. Next: back up the recovery phrase from secrets\keygen.log offline (paper), then delete that file (see README)"
+    W "new wallet created. Your only backup is wallet.json plus wallet.pass in the secrets folder: copy both offline (see README)"
   } else { W "wallet already exists, kept" }
   $addr = Wallet-Addr
   [System.IO.File]::WriteAllText((Join-Path $ST "wallet.address"), $addr)
@@ -276,7 +276,7 @@ function Do-Claim {
   Say "Faucet state"
   $f = Show-Faucet
   $addr = Wallet-Addr
-  if ($DryRun) { W "dry run: would request 10 test FLOP for $addr. Nothing sent."; return }
+  if ($DryRun) { W "dry run: would send one faucet claim for $addr. Nothing sent."; return }
   if ($f.Status -ne "open") { W "faucet is not open right now; the request will probably be refused. Use autoclaim to wait for the window." }
   Say "Claim for $addr"
   $r = Request-Grant
@@ -333,6 +333,7 @@ function Run-Autoclaim {
         W "$([DateTime]::UtcNow.ToString('HH:mm:ss')) faucet open, attempt $tries of $MaxTries"
         $r = Request-Grant
         if ($r.Code -eq 0) { W "---- claimed, done"; return }
+        if ($r.All -match '(?i)may be in flight|unknown|reconcile|do not sign') { W "---- outcome unknown, stop. Do not claim again with a new request: check the balance and reconcile the same nonce as the CLI output says (claims.log)"; return }
         if ($r.All -match '(?i)agent_spend_missing|cooldown|already|rolling|retry_later') { W "---- wallet not eligible now (spend needed or 24h cooldown), stop"; return }
         if ($tries -ge $MaxTries) { W "---- $MaxTries attempts failed, stop"; return }
         Start-Sleep -Seconds (30 * $tries + (Get-Random -Maximum 15))
